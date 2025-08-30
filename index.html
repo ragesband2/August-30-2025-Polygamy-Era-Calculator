@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Era Calculator</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #121212;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .table-container {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+            transition: all 2s ease;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #555;
+        }
+        
+        th {
+            background-color: #34495e;
+            color: #ecf0f1;
+        }
+        
+        tr:hover {
+            background-color: rgba(255,107,107,0.1);
+        }
+        
+        .result {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255,107,107,0.1);
+            border-radius: 8px;
+            transition: all 2s ease;
+        }
+        
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .gallery-item {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 2s ease;
+            object-fit: cover;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.1) rotate(5deg);
+            filter: hue-rotate(180deg) saturate(200%);
+        }
+        
+        .voice-controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+        }
+        
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #ff6b6b; }
+            to { box-shadow: 0 0 20px #ff6b6b, 0 0 30px #ff6b6b; }
+        }
+        
+        .color-changing {
+            animation: colorChange 2s infinite;
+        }
+        
+        @keyframes colorChange {
+            0% { color: #ff6b6b; }
+            25% { color: #4ecdc4; }
+            50% { color: #45b7d8; }
+            75% { color: #96ceb4; }
+            100% { color: #ffeaa7; }
+        }
+        
+        .repeating-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="color-changing">Polygamy Era Calculator</h1>
+        
+        <div class="table-container glow-effect">
+            <h2>Time Division Calculator</h2>
+            
+            <div class="result" id="result">Calculate time allocation for your partners!</div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Number of Partners</th>
+                        <th>Total Minutes Available</th>
+                        <th>Minutes Per Partner</th>
+                        <th>Seconds Per Partner</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>100</td>
+                        <td>1440</td>
+                        <td id="min100">14.4</td>
+                        <td id="sec100">14 minutes 24 seconds</td>
+                    </tr>
+                    <tr>
+                        <td>1,000</td>
+                        <td>1440</td>
+                        <td id="min1000">1.44</td>
+                        <td id="sec1000">1 minute 26 seconds</td>
+                    </tr>
+                    <tr>
+                        <td>1,000,000</td>
+                        <td>1440</td>
+                        <td id="min1000000">0.00144</td>
+                        <td id="sec1000000">0.086 seconds</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="image-gallery">
+            <img src="https://picsum.photos/seed/partner1/150/150.jpg" alt="Partner 1" class="gallery-item">
+            <img src="https://picsum.photos/seed/partner2/150/150.jpg" alt="Partner 2" class="gallery-item">
+            <img src="https://picsum.photos/seed/partner3/150/150.jpg" alt="Partner 3" class="gallery-item">
+            <img src="https://picsum.photos/seed/partner4/150/150.jpg" alt="Partner 4" class="gallery-item">
+            <img src="https://picsum.photos/seed/partner5/150/150.jpg" alt="Partner 5" class="gallery-item">
+            <img src="https://picsum.photos/seed/partner6/150/150.jpg" alt="Partner 6" class="gallery-item">
+        </div>
+        
+        <div class="voice-controls">
+            <button onclick="startVoice()">Activate Polygamy Voices</button>
+            <button onclick="changeColors()">Color Shift</button>
+            <button onclick="toggleGlow()">Toggle Glow Effect</button>
+        </div>
+        
+        <div class="repeating-text" id="repeatingText"></div>
+    </div>
+
+    <script>
+        // Voice synthesis functionality
+        function startVoice() {
+            const utterance = new SpeechSynthesisUtterance("Welcome to the polygamy era! One to many relationships forever!");
+            utterance.rate = 1.2;
+            utterance.pitch = 1.0;
+            speechSynthesis.speak(utterance);
+            
+            setTimeout(() => {
+                const utterance2 = new SpeechSynthesisUtterance("More partners mean more love! Reject monogamy!");
+                utterance2.rate = 1.2;
+                utterance2.pitch = 1.0;
+                speechSynthesis.speak(utterance2);
+            }, 3000);
+            
+            setTimeout(() => {
+                const utterance3 = new SpeechSynthesisUtterance("Exes are in the past! Focus on future connections!");
+                utterance3.rate = 1.2;
+                utterance3.pitch = 1.0;
+                speechSynthesis.speak(utterance3);
+            }, 6000);
+        }
+
+        // Color changing effect
+        function changeColors() {
+            document.body.style.background = `linear-gradient(${Math.random()*360}deg, 
+                hsl(${Math.random()*360}, 70%, 20%), 
+                hsl(${Math.random()*360}, 70%, 30%))`;
+        }
+
+        // Toggle glow effect
+        let glowEnabled = true;
+        function toggleGlow() {
+            const container = document.querySelector('.table-container');
+            if (glowEnabled) {
+                container.classList.remove('glow-effect');
+                glowEnabled = false;
+            } else {
+                container.classList.add('glow-effect');
+                glowEnabled = true;
+            }
+        }
+
+        // Image click effects
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.style.filter = 'hue-rotate(180deg) saturate(200%)';
+                setTimeout(() => {
+                    item.style.filter = '';
+                }, 2000);
+            });
+        });
+
+        // Repeating text animation
+        const texts = [
+            "One to Many!",
+            "Reject Monogamy!",
+            "More Partners More Love!",
+            "Future Connections Only!",
+            "Exes Are History!"
+        ];
+        
+        let currentIndex = 0;
+        setInterval(() => {
+            document.getElementById('repeatingText').textContent = texts[currentIndex];
+            currentIndex = (currentIndex + 1) % texts.length;
+        }, 2000);
+
+        // Initial calculation display
+        window.onload = function() {
+            document.getElementById('result').innerHTML = 
+                "Calculate how much time each partner gets in your polygamous relationship!";
+        };
+    </script>
+</body>
+</html>
